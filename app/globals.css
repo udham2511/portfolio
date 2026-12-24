@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Colors & fonts */
+  --color-lavender: #b9a8ff;
+  --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+
+  /* Animations */
+  --animate-scroll-dot: scrollDot 2.2s ease-in-out infinite;
+  --animate-rise-in: riseIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-modal-in: modalIn 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-spin-slow: spinSlow 28s linear infinite;
+  --animate-spin3d: spin3d 16s linear infinite;
+  --animate-spin3d-rev: spin3dRev 11s linear infinite;
+  --animate-floaty: floaty 9s ease-in-out infinite;
+  --animate-drift: drift 18s ease-in-out infinite;
+  --animate-sway: sway 14s ease-in-out infinite;
+  --animate-grid-drift: gridDrift 4s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-bar: bar 1.8s ease-in-out infinite;
+  --animate-pulse-soft: pulseSoft 4s ease-in-out infinite;
+}
+
+/* Keyframes */
+@keyframes scrollDot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  80% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin3d {
+  from {
+    transform: rotateX(-24deg) rotateY(0deg);
+  }
+
+  to {
+    transform: rotateX(336deg) rotateY(360deg);
+  }
+}
+
+@keyframes spin3dRev {
+  from {
+    transform: rotateX(24deg) rotateY(360deg);
+  }
+
+  to {
+    transform: rotateX(-336deg) rotateY(0deg);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(0, -16px, 0) rotate(4deg);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: translate3d(-24px, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(24px, 0, 0);
+  }
+}
+
+@keyframes gridDrift {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 48px;
+  }
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Base styles */
+@layer base {
+  html,
+  body {
+    background: #06040f;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: #756b9c #06040f;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #06040f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid #06040f;
+    border-radius: 999px;
+    background: #756b9c;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #b9a8ff;
+  }
+
+  ::selection {
+    background: rgba(185, 168, 255, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Film grain used by the later sections (tile is generated, no asset needed) */
+@layer utilities {
+  .grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 220px 220px;
+  }
+}
